@@ -12,6 +12,7 @@ class Student:
         print("Time to study")
         self.progress += 0.12
         self.gladness -= 5
+        self.money -= 3000
 
     def to_work(self):
         print("Go working")
@@ -26,6 +27,7 @@ class Student:
         print("Rest time")
         self.gladness += 5
         self.progress -= 0.1
+        self.money -= 20000
 
     def is_alive(self):
         if self.progress < -0.5:
@@ -36,6 +38,9 @@ class Student:
             self.alive = False
         elif self.progress > 5:
             print("Passed externally")
+            self.alive = False
+        elif self.money > 2999999:
+            print("Really business man")
             self.alive = False
 
     def end_of_day(self):
