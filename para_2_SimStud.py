@@ -43,6 +43,16 @@ class Student:
             print("Really business man")
             self.alive = False
 
+    def is_bad_study(self):
+        if self.progress < -0.3:
+            print("I will study")
+            self.to_study()
+
+    def is_bad_money(self):
+        if self.money < 10000:
+            print("I will work")
+            self.to_work()
+
     def end_of_day(self):
         print(f"Gladness = {self.gladness}")
         print(f"Progress = {self.progress}")
