@@ -1,3 +1,6 @@
+from asyncio import wait
+from turtledemo.round_dance import stop
+
 print("Я ВАЙБКОДЕР!!! Я ВАЙБКОДЕР!!!")
 import random
 
@@ -55,7 +58,7 @@ class Human:
         if self.car.drive():
             pass
         else:
-            if self.car.food < 20:
+            if self.car.fuel < 20:
                 self.shopping("fuel")
                 return
         self.money += self.job.salary
@@ -66,7 +69,7 @@ class Human:
         if self.car.drive():
             pass
         else:
-            if self.car.food < 20:
+            if self.car.fuel < 20:
                 manage = "fuel"
             else:
                 self.to_repair()
@@ -124,6 +127,7 @@ class Human:
         if self.money < -500:
             print("Bankrupt")
             return False
+        return True
 
     def live(self, day):
         if self.is_alive() == False:
@@ -160,12 +164,90 @@ class Human:
             self.chill()
         elif dice == 2:
             print("Start working!")
+            self.work()
         elif dice == 3:
             print("Cleaning time")
             self.clean_home()
         elif dice == 4:
             print("Time to treats!")
             self.shopping("delicacies")
+
+
+class Cat():
+    def __init__(self, Home = None):
+        self.name = "Barsik"
+        self.age = 6
+        self.mischief = 0.2
+        self.satiety = 50
+        self.gladness = 50
+        self.punishment_choice = 0
+        self.alive = True
+
+    def cat_eat(self):
+        if self.home.food >= 3:
+            self.satiety += 3
+            self.home.food -= 3
+        else:
+            print("No food!")
+
+    def game(self):
+        self.mischief += 0.1
+        self.satiety -= 1
+        self.gladness += 7
+        self.home.mess += 2
+        self.punishment_choice += 0.3
+        if self.punishment_choice >= 3:
+            self.punishment()
+
+
+    def punishment(self):
+        self.punishment_choice = 0
+        self.gladness -= 3
+        self.mischief -= 0.15
+
+    def is_alive_cat(self):
+        if self.gladness < 0:
+            print("Depression")
+            return False
+        if self.satiety < 0:
+            print("Dead")
+            return False
+        return True
+
+    def live_cat(self, day):
+        self.days_cat_indexes(day)
+        dice_cat = 3
+
+        if self.satiety < 20:
+            print("Ill go eat")
+            self.cat_eat()
+
+        elif self.gladness < 20:
+            self.game(self)
+        elif dice_cat == 1:
+            print("Lets game")
+            self.game(self)
+        elif dice_cat == 2:
+            print("Start eat!")
+            self.cat_eat()
+        else:
+            self.meow()
+
+        self.days_cat_indexes(day)
+
+    def days_cat_indexes(self, day):
+        c = f"Today the {day} of {self.name}'s life"
+        print(f"{c:=^50}", "\n")
+        days_cat_indexes = self.name + "'s indexes"
+        print(f"{days_cat_indexes:-^50}", "\n")
+        print(f"Satiety - {self.satiety}")
+        print(f"Gladness - {self.gladness}")
+
+    def meow(self):
+        print("Meow! Meow!")
+        print("You are a nice cat!")
+        self.gladness += 5
+        self.punishment_choice -= 0.3
 
 class Auto:
     def __init__(self, brand_list):
@@ -197,7 +279,15 @@ class Job:
 
 
 hum1 = Human(name="WERTYUshka")
+cat1 = Cat()
+hum1.get_home()
+hum1.home.food = 50
+cat1.home = hum1.home
 
 for day in range(1, 8):
     if hum1.live(day) == False:
+        break
+
+for day_cat in range(1, 8):
+    if cat1.live_cat(day_cat) == False:
         break
