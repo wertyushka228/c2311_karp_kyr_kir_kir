@@ -29,4 +29,3 @@ def __str__(self):
     if self.discount():
         text += f" -{self.discount()}%"
     return text
-
